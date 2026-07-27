@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TL Academy | صانع الفروض والاختبارات للأساتذة</title>
+    
+    <!-- الخطوط والأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-base: #030712;
+            --bg-surface: #0f172a;
+            --bg-surface-glass: rgba(15, 23, 42, 0.75);
+            --accent-gold: #f59e0b;
+            --accent-gold-light: #fbbf24;
+            --gold-gradient: linear-gradient(135deg, #fef08a 0%, #d97706 100%);
+            --gold-glow: rgba(245, 158, 11, 0.25);
+            --border-gold: rgba(245, 158, 11, 0.3);
+            --border-gold-bright: rgba(245, 158, 11, 0.7);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --radius-xl: 32px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow-subtle: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Readex Pro', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 20px;
+            background-image: 
+                radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.12), transparent 60%),
+                radial-gradient(circle at 90% 90%, rgba(15, 23, 42, 0.6), transparent 50%);
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1150px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        /* --- Header / Navbar --- */
+        .navbar {
+            background: var(--bg-surface-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            padding: 18px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .brand-identity {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand-logo {
+            width: 50px;
+            height: 50px;
+            background: var(--gold-gradient);
+            border-radius: var(--radius-md);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #030712;
+            font-size: 24px;
+            box-shadow: 0 0 25px var(--gold-glow);
+        }
+
+        .brand-text h1 {
+            font-size: 22px;
+            font-weight: 800;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-btn-nav {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-gold);
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .icon-btn-nav:hover {
+            color: var(--accent-gold-light);
+            border-color: var(--accent-gold-light);
+            background: rgba(245, 158, 11, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* --- Hero Section --- */
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(3, 7, 18, 0.98) 100%);
+            border: 1.5px solid var(--border-gold-bright);
+            border-radius: var(--radius-xl);
+            padding: 56px 48px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-subtle);
+            display: flex;
+            align-items: center;
+            min-height: 380px;
+        }
+
+        .hero-blended-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 55%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.35;
+            mask-image: linear-gradient(to right, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%);
+            -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%);
+            pointer-events: none;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gold-gradient);
+            z-index: 3;
+        }
+
+        .hero-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 2;
+            max-width: 680px;
+        }
+
+        .badge-tag {
+            align-self: flex-start;
+            padding: 8px 18px;
+            border-radius: 40px;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid var(--border-gold-bright);
+            color: var(--accent-gold-light);
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.15);
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-author {
+            font-size: 17px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .hero-title-main {
+            font-size: 42px;
+            line-height: 1.35;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            font-family: 'Traditional Arabic', serif;
+        }
+
+        .hero-description {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.85;
+        }
+
+        .feature-chips {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .chip {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-gold);
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chip i { color: var(--accent-gold); }
+
+        /* --- Primary Action CTA --- */
+        .primary-cta-banner {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1.5px solid var(--border-gold-bright);
+            border-radius: var(--radius-xl);
+            padding: 28px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 15px 35px -10px var(--gold-glow);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .primary-cta-banner:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-gold-light);
+            box-shadow: 0 25px 50px -10px var(--gold-glow);
+        }
+
+        .cta-content-left {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .cta-action-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-lg);
+            background: var(--gold-gradient);
+            color: #030712;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            box-shadow: 0 0 25px var(--gold-glow);
+        }
+
+        .cta-text-group h2 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .cta-text-group p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 3px;
+        }
+
+        .cta-arrow-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-gold);
+            color: var(--accent-gold-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .primary-cta-banner:hover .cta-arrow-btn {
+            transform: translateX(-8px);
+            background: var(--accent-gold);
+            color: #030712;
+        }
+
+        /* --- Dashboard Grid --- */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .dash-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-xl);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 190px;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .dash-card:hover {
+            background: #1e293b;
+            border-color: var(--accent-gold-light);
+            transform: translateY(-6px);
+            box-shadow: 0 25px 50px -15px var(--gold-glow);
+        }
+
+        .card-header-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .card-icon-wrapper {
+            width: 54px;
+            height: 54px;
+            border-radius: var(--radius-md);
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--accent-gold-light);
+            font-size: 22px;
+        }
+
+        .card-arrow-icon {
+            color: var(--text-muted);
+            font-size: 16px;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .dash-card:hover .card-arrow-icon {
+            color: var(--accent-gold-light);
+            transform: translateX(-6px);
+        }
+
+        .card-body-area h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .card-body-area p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* --- Modals Overlay Shared --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 7, 18, 0.88);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-container {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-gold-bright);
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 880px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border-gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-header h2 i { color: var(--accent-gold); }
+
+        .modal-close-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .modal-close-btn:hover { color: var(--accent-gold-light); }
+
+        .modal-body {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .modal-footer {
+            padding: 20px 32px;
+            border-top: 1px solid var(--border-gold);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background: rgba(15, 23, 42, 0.6);
+            flex-wrap: wrap;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width { grid-column: span 2; }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            background: rgba(3, 7, 18, 0.6);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--accent-gold-light);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.15);
+        }
+
+        .form-textarea { resize: vertical; min-height: 80px; }
+
+        /* --- Live Header Paper Preview --- */
+        .header-preview-box {
+            background: #ffffff;
+            color: #000000;
+            border-radius: 8px;
+            padding: 24px 28px;
+            border: 1px solid #000;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+            margin-top: 8px;
+        }
+
+        .preview-badge-label {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--gold-gradient);
+            color: #030712;
+            font-size: 11px;
+            font-weight: 800;
+            font-family: 'Readex Pro', sans-serif;
+            padding: 3px 12px;
+            border-radius: 12px;
+        }
+
+        .preview-header-top {
+            text-align: center;
+            font-weight: bold;
+            font-size: 13pt;
+            font-family: 'Traditional Arabic', serif;
+        }
+
+        .preview-header-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            font-size: 11pt;
+            line-height: 1.5;
+            font-family: 'Arial', sans-serif;
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+            padding: 6px 0;
+            margin-top: 4px;
+        }
+
+        .preview-header-center {
+            text-align: center;
+            font-weight: bold;
+            font-size: 13pt;
+            border: 1px solid #000;
+            padding: 4px 12px;
+            font-family: 'Traditional Arabic', serif;
+        }
+
+        /* --- أرشيف مواضيعي --- */
+        .database-action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .topics-list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-left: 4px;
+        }
+
+        .topic-row-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .topic-row-card:hover {
+            border-color: var(--accent-gold-light);
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        .topic-info-main h4 {
+            font-size: 16px;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .topic-meta-tags {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .topic-meta-tags span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .topic-meta-tags span i { color: var(--accent-gold); }
+
+        .topic-actions-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-edit-topic {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid var(--border-gold-bright);
+            color: var(--accent-gold-light);
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-edit-topic:hover {
+            background: var(--accent-gold);
+            color: #030712;
+        }
+
+        .btn-delete-topic {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid #ef4444;
+            color: #f87171;
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .btn-delete-topic:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .empty-archive {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-archive i { 
+            font-size: 48px; 
+            margin-bottom: 16px; 
+            color: #d97706; 
+            opacity: 0.8;
+        }
+
+        /* --- دليل الأستاذ styling --- */
+        .guide-box {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            line-height: 1.8;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .guide-section {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+
+        .guide-section h3 {
+            color: var(--accent-gold-light);
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .guide-section p {
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .btn-save {
+            background: var(--gold-gradient);
+            color: #030712;
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 12px 28px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-save:hover { box-shadow: 0 0 20px var(--gold-glow); transform: translateY(-2px); }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid var(--border-gold);
+            color: var(--text-secondary);
+            border-radius: var(--radius-md);
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel:hover { color: var(--text-primary); border-color: var(--accent-gold-light); }
+
+        /* --- المحرر التفاعلي Dynamic Inputs --- */
+        .editor-modal-container {
+            max-width: 1400px;
+            width: 96%;
+            height: 92vh;
+        }
+
+        .editor-split-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .editor-form-side {
+            overflow-y: auto;
+            padding-left: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .editor-preview-side {
+            background: #e2e8f0;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid var(--border-gold);
+        }
+
+        .editor-toolbar {
+            display: flex;
+            gap: 8px;
+            background: rgba(3, 7, 18, 0.4);
+            padding: 8px;
+            border: 1px solid var(--border-gold);
+            border-bottom: none;
+            border-top-left-radius: var(--radius-md);
+            border-top-right-radius: var(--radius-md);
+        }
+
+        .toolbar-btn {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--border-gold);
+            color: var(--accent-gold-light);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .toolbar-btn:hover {
+            background: var(--accent-gold);
+            color: #030712;
+        }
+
+        .editable-text-box {
+            background: rgba(3, 7, 18, 0.6);
+            border: 1px solid var(--border-gold);
+            border-bottom-left-radius: var(--radius-md);
+            border-bottom-right-radius: var(--radius-md);
+            padding: 12px 16px;
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+            min-height: 110px;
+            resize: vertical;
+            line-height: 1.8;
+            font-family: 'Traditional Arabic', serif;
+        }
+
+        .editable-text-box:focus {
+            border-color: var(--accent-gold-light);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.15);
+        }
+
+        .dynamic-q-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: rgba(3, 7, 18, 0.3);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-md);
+            padding: 10px;
+        }
+
+        .q-input-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .q-position-btn {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px dashed var(--border-gold);
+            color: var(--text-secondary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            width: fit-content;
+        }
+
+        .q-position-btn.active {
+            background: var(--accent-gold);
+            color: #030712;
+            border-color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .btn-remove-q {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid #ef4444;
+            color: #f87171;
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .btn-remove-q:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .btn-add-q {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px dashed var(--accent-gold);
+            color: var(--accent-gold-light);
+            padding: 8px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            margin-top: 4px;
+        }
+
+        .btn-add-q:hover {
+            background: rgba(245, 158, 11, 0.25);
+        }
+
+        /* --- تحسينات أداة الجداول المخصصة في المحرر --- */
+        .table-builder-box {
+            background: rgba(3, 7, 18, 0.4);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .table-builder-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .table-grid-inputs {
+            display: grid;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .table-cell-input {
+            background: rgba(3, 7, 18, 0.8);
+            border: 1px solid var(--border-gold);
+            border-radius: 6px;
+            padding: 8px 10px;
+            color: var(--text-primary);
+            font-size: 13px;
+            text-align: center;
+            outline: none;
+            width: 100%;
+        }
+
+        .table-cell-input:focus {
+            border-color: var(--accent-gold-light);
+        }
+
+        /* --- القالب الرسمي الجديد (تصميم أكاديمي عصري، نظيف وأنيق) --- */
+        .printable-page {
+            background: #ffffff;
+            color: #1e293b;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 12mm 15mm;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+            page-break-after: always;
+            break-after: page;
+        }
+
+        /* إطار دقيق وأنيق للصفحة يحيط بالمحتوى */
+        .exam-border {
+            position: absolute;
+            top: 8mm;
+            bottom: 8mm;
+            left: 10mm;
+            right: 10mm;
+            border: 2px solid #0f172a;
+            border-radius: 8px;
+            box-sizing: border-box;
+            background: transparent;
+            pointer-events: none;
+        }
+
+        /* منطقة محتوى الاختبار داخل الإطار بهوامش مريحة */
+        .writing-area {
+            position: relative;
+            margin: 6mm 8mm;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            line-height: 1.6;
+            font-size: 11pt;
+            background: transparent;
+            z-index: 2;
+        }
+
+        .page-indicator {
+            position: absolute;
+            bottom: 4mm;
+            left: 12mm;
+            font-size: 9pt;
+            color: #64748b;
+            font-family: 'Arial', sans-serif;
+            font-weight: 600;
+        }
+
+        /* ترويسة أنيقة باحترافية عالية */
+        .official-header {
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            font-size: 13pt;
+            font-weight: bold;
+            color: #000000;
+            line-height: 1.4;
+            margin-bottom: 2px;
+        }
+
+        .official-sub-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10.5pt;
+            font-family: 'Arial', sans-serif;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px 14px;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .official-exam-title {
+            text-align: center;
+            font-family: 'Traditional Arabic', serif;
+            font-size: 14pt;
+            font-weight: bold;
+            color: #000000;
+            background: #f1f5f9;
+            border: 1px solid #0f172a;
+            border-radius: 6px;
+            padding: 6px 16px;
+            margin: 6px auto;
+            width: fit-content;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .official-divider {
+            width: 100%;
+            height: 1px;
+            background: #e2e8f0;
+            margin: 2px 0;
+        }
+
+        .paper-text-title {
+            font-family: 'Traditional Arabic', serif;
+            font-weight: bold;
+            font-size: 12.5pt;
+            color: #000000;
+            background: #e2e8f0;
+            border-radius: 4px;
+            padding: 4px 10px;
+            margin-top: 4px;
+            margin-bottom: 2px;
+            display: inline-block;
+        }
+
+        .paper-text-body {
+            text-align: justify;
+            font-family: 'Arial', sans-serif;
+            font-size: 11pt;
+            line-height: 1.85;
+            padding: 8px 12px;
+            background: #fdfbf7;
+            border-right: 4px solid #0f172a;
+            border-radius: 4px;
+            margin-top: 2px;
+        }
+
+        .paper-source-display {
+            font-size: 9.5pt;
+            font-style: italic;
+            text-align: left;
+            color: #475569;
+            margin-top: -4px;
+            margin-bottom: 4px;
+            font-family: 'Arial', sans-serif;
+            font-weight: 500;
+        }
+
+        .paper-vocab-box {
+            font-size: 10.5pt;
+            border: 1px dashed #94a3b8;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin: 4px 0;
+            background: #f8fafc;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .paper-vocab-title {
+            font-weight: bold;
+            font-size: 10.5pt;
+            margin-bottom: 3px;
+            font-family: 'Arial', sans-serif;
+            color: #0f172a;
+        }
+
+        .paper-section-title {
+            font-family: 'Traditional Arabic', serif;
+            font-weight: bold;
+            font-size: 12.5pt;
+            color: #000000;
+            background: #e2e8f0;
+            border-radius: 4px;
+            padding: 4px 10px;
+            margin-top: 10px;
+            margin-bottom: 6px;
+            display: inline-block;
+        }
+
+        .paper-questions-list {
+            list-style-type: none;
+            padding-right: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .paper-question-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .paper-question-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 2px 0;
+        }
+
+        .question-text {
+            flex-grow: 1;
+            text-align: justify;
+            font-family: 'Arial', sans-serif;
+            font-size: 11pt;
+            color: #1e293b;
+        }
+
+        .question-score {
+            white-space: nowrap;
+            font-family: 'Arial', sans-serif;
+            font-size: 9.5pt;
+            font-weight: bold;
+            color: #0f172a;
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+        }
+
+        /* تنسيق جدول الأسئلة في الورقة المطبوعة */
+        .paper-custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 6px 0;
+            font-family: 'Arial', sans-serif;
+            font-size: 10.5pt;
+        }
+
+        .paper-custom-table th, .paper-custom-table td {
+            border: 1px solid #475569;
+            padding: 6px 8px;
+            text-align: center;
+        }
+
+        .paper-custom-table th {
+            background-color: #0f172a;
+            color: #ffffff;
+            font-weight: bold;
+            font-family: 'Arial', sans-serif;
+            font-size: 10.5pt;
+        }
+
+        .img-preview-box {
+            max-width: 100%;
+            max-height: 160px;
+            object-fit: contain;
+            margin: 4px auto;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .footer-bar {
+            margin-top: 12px;
+            padding: 24px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .footer-brand-tag {
+            color: var(--accent-gold-light);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @media print {
+            body {
+                background: none !important;
+                color: #000 !important;
+                padding: 0 !important;
+            }
+            body * { 
+                visibility: hidden; 
+            }
+            .printable-wrapper, .printable-wrapper * { 
+                visibility: visible !important; 
+            }
+            .printable-wrapper { 
+                position: absolute; 
+                left: 0; 
+                top: 0; 
+                width: 100%; 
+            }
+            .printable-page { 
+                margin: 0 !important; 
+                box-shadow: none !important; 
+                page-break-after: always !important; 
+                break-after: page !important;
+                border: none !important; 
+                padding: 10mm 12mm !important; 
+                display: flex !important;
+                min-height: 297mm !important;
+            }
+            .printable-page:last-child {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+        }
+
+        @media (max-width: 950px) {
+            .hero-banner { padding: 40px 28px; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: span 1; }
+            .editor-split-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="brand-identity">
+            <div class="brand-logo">
+                <i class="fa-solid fa-file-pen"></i>
+            </div>
+            <div class="brand-text">
+                <h1>TL Academy</h1>
+            </div>
+        </div>
+        <div class="nav-controls">
+            <button class="icon-btn-nav" title="إعدادات الترويسة" onclick="openHeaderModal()"><i class="fa-solid fa-sliders"></i></button>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="hero-blended-bg"></div>
+
+        <div class="hero-info">
+            <div class="badge-tag">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                منصة خاصة بالسادة الأساتذة
+            </div>
+            <div class="hero-author">أهلاً بكم في المنصة الرسمية لـ</div>
+            <h2 class="hero-title-main" style="font-family: 'Traditional Arabic', serif;">طاهر لقواس عبد القادر</h2>
+            <p class="hero-description">
+                منصة رقمية موجهة حصرياً للسادة الأساتذة، تمنحكم أدوات متقدمة لبناء وصياغة أوراق الفروض والاختبارات الأكاديمية وتنسيقها باحترافية عالية وبأسرع وقت.
+            </p>
+            <div class="feature-chips">
+                <div class="chip"><i class="fa-solid fa-file-invoice"></i> صياغة الفروض</div>
+                <div class="chip"><i class="fa-solid fa-clipboard-check"></i> إعداد الاختبارات</div>
+                <div class="chip"><i class="fa-solid fa-print"></i> جاهز للتصدير والطباعة</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Primary CTA -->
+    <a href="#" class="primary-cta-banner" onclick="openNewEditor()">
+        <div class="cta-content-left">
+            <div class="cta-action-icon">
+                <i class="fa-solid fa-pen-to-square"></i>
+            </div>
+            <div class="cta-text-group">
+                <h2>ابدأ التحرير الآن</h2>
+                <p>افتح المحرر التفاعلي لإنشاء فرض أو اختبار جديد وتنسيقه للطباعة</p>
+            </div>
+        </div>
+        <div class="cta-arrow-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+        </div>
+    </a>
+
+    <!-- Dashboard Grid -->
+    <main class="dashboard-grid">
+        <div class="dash-card" onclick="openTopicsModal()">
+            <div class="card-header-area">
+                <div class="card-icon-wrapper"><i class="fa-solid fa-folder-closed"></i></div>
+                <i class="fa-solid fa-arrow-left card-arrow-icon"></i>
+            </div>
+            <div class="card-body-area">
+                <h3>مواضيعي</h3>
+                <p>أرشيفك الخاص؛ تجد فيه كافة الفروض والاختبارات التي قمت بتصميمها وسهولة تعديلها أو إعادة طباعتها.</p>
+            </div>
+        </div>
+
+        <div class="dash-card" onclick="openHeaderModal()">
+            <div class="card-header-area">
+                <div class="card-icon-wrapper"><i class="fa-solid fa-sliders"></i></div>
+                <i class="fa-solid fa-arrow-left card-arrow-icon"></i>
+            </div>
+            <div class="card-body-area">
+                <h3>إعدادات الترويسة</h3>
+                <p>تخصيص معلومات المؤسسة التعليمية، الشعار الرسمي، وخيارات التنسيق للطباعة.</p>
+            </div>
+        </div>
+
+        <div class="dash-card" onclick="openGuideModal()">
+            <div class="card-header-area">
+                <div class="card-icon-wrapper"><i class="fa-solid fa-circle-info"></i></div>
+                <i class="fa-solid fa-arrow-left card-arrow-icon"></i>
+            </div>
+            <div class="card-body-area">
+                <h3>دليل الأستاذ</h3>
+                <p>شرح إمكانيات صانع المواضيع وكيفية استغلال الأدوات المتاحة لربط الأسئلة بالسلم التقييمي.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-bar">
+        <div class="footer-brand-tag">
+            <i class="fa-solid fa-file-pen"></i> TL Academy • المنصة الخاصة بالأساتذة
+        </div>
+        <div style="font-family: 'Traditional Arabic', serif; font-size: 15px;">الأستاذ طاهر لقواس عبد القادر</div>
+    </footer>
+
+</div>
+
+<!-- Modal 1: مواضيعي -->
+<div class="modal-overlay" id="topicsModal">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-folder-open"></i> أرشيف مواضيعي (الفروض والاختبارات)</h2>
+            <button class="modal-close-btn" onclick="closeTopicsModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="database-action-bar">
+                <p style="font-size: 13px; color: var(--text-secondary);">قائمة الأعمال والتقييمات المحفوظة (انقر على تعديل لفتح الموضوع في المحرر):</p>
+            </div>
+            <div class="topics-list-container" id="topicsListContainer"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeTopicsModal()">إغلاق</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 2: إعدادات الترويسة -->
+<div class="modal-overlay" id="headerModal">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-sliders"></i> إعداد الترويسة الرسمية للورقة</h2>
+            <button class="modal-close-btn" onclick="closeHeaderModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label><i class="fa-solid fa-landmark"></i> الدولة / وزارة التربية</label>
+                    <input type="text" id="inputCountry" class="form-input" value="الجمهورية الجزائرية الديمقراطية الشعبية<br>وزارة التربية الوطنية" oninput="updateHeaderPreview(); syncEditorPaper();">
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-building"></i> مديرية التربية</label>
+                    <input type="text" id="inputDirectorate" class="form-input" value="مديرية التربية لولاية عين الدفلى" oninput="updateHeaderPreview(); syncEditorPaper();">
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-school"></i> اسم المؤسسة التعليمية</label>
+                    <input type="text" id="inputSchool" class="form-input" value="متوسطة طاهر لقواس" oninput="updateHeaderPreview(); syncEditorPaper();">
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-book-open"></i> المادة</label>
+                    <input type="text" id="inputSubject" class="form-input" value="اللّغة العربيّة" oninput="updateHeaderPreview(); syncEditorPaper();">
+                </div>
+                <div class="form-group full-width">
+                    <label><i class="fa-solid fa-calendar-days"></i> الموسم الدراسي</label>
+                    <input type="text" id="inputSeason" class="form-input" value="2025 / 2026" oninput="updateHeaderPreview(); syncEditorPaper();">
+                </div>
+            </div>
+
+            <div class="header-preview-box">
+                <span class="preview-badge-label"><i class="fa-solid fa-eye"></i> معاينة حية لشكل الترويسة عند الطباعة</span>
+                <div class="preview-header-top" id="prevCountry">الجمهورية الجزائرية الديمقراطية الشعبية<br>وزارة التربية الوطنية</div>
+                <div class="preview-header-grid">
+                    <div>
+                        <div id="prevSchool">متوسطة طاهر لقواس</div>
+                        <div id="prevSeason">السنة الدراسية: 2025 / 2026</div>
+                    </div>
+                    <div style="text-align: left;">
+                        <div id="prevLevel">المستوى: السنة الأولى متوسط</div>
+                        <div id="prevDuration">المدة: ساعة واحدة</div>
+                    </div>
+                </div>
+                <div class="official-exam-title" id="prevExamTitle">اختبار الفصل الثاني في مادة اللّغة العربيّة</div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeHeaderModal()">إغلاق</button>
+            <button class="btn-save" onclick="saveHeaderSettings()"><i class="fa-solid fa-floppy-disk"></i> حفظ الإعدادات</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 3: دليل الأستاذ -->
+<div class="modal-overlay" id="guideModal">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-circle-info"></i> دليل الأستاذ واستخدام المنصة</h2>
+            <button class="modal-close-btn" onclick="closeGuideModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="guide-box">
+                <div class="guide-section">
+                    <h3><i class="fa-solid fa-pen-to-square"></i> 1. خانة "ابدأ التحرير الآن":</h3>
+                    <p>
+                        تعتبر هذه الخانة المحرك الرئيسي للمنصة؛ حيث يتم فيها <strong>إنشاء الفروض والاختبارات بدقة متناهية وفي وقت قياسي</strong>. يُتاح للأستاذ من خلالها صياغة وتنسيق محتوى موضوع التقييم والأسئلة مباشرة، مع إمكانية زيادة أو حذف الأسئلة وإدراج الجداول ديناميكياً وتحديد موضعها بدقة تحت الأسئلة.
+                    </p>
+                </div>
+                <div class="guide-section">
+                    <h3><i class="fa-solid fa-folder-open"></i> 2. خانة "مواضيعي":</h3>
+                    <p>تُمثل الأرشيف الرقمي الخاص بالأستاذ، حيث تُحفظ فيها جميع المواضيع والفروض التي تم إعدادها وتصميمها سابقاً لتسهيل مراجعتها، تعديلها، أو إعادة طباعتها في أي وقت.</p>
+                </div>
+                <div class="guide-section">
+                    <h3><i class="fa-solid fa-sliders"></i> 3. خانة "إعدادات الترويسة":</h3>
+                    <p>تسمح بتخصيص الترويسة الرسمية المطبوعة أعلى ورقة الأسئلة، مع إمكانية مشاهدة "معاينة حية" تفاعلية للشكليات النهائية بصورة فورية.</p>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeGuideModal()">إغلاق الدليل</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 4: المحرر التفاعلي Dynamic Editor -->
+<div class="modal-overlay" id="editorModal">
+    <div class="modal-container editor-modal-container">
+        <div class="modal-header">
+            <h2 id="editorModalTitle"><i class="fa-solid fa-pen-nib"></i> المحرر التفاعلي لبناء الفروض والاختبارات</h2>
+            <button class="modal-close-btn" onclick="closeInteractiveEditor()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body" style="overflow: hidden;">
+            <div class="editor-split-layout">
+                
+                <!-- الجهة اليمنى: لوحة الخانات وإدخال البيانات -->
+                <div class="editor-form-side">
+                    
+                    <div class="form-grid">
+                        <!-- مدة إنجاز الاختبار -->
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-clock"></i> مدة الإنجاز</label>
+                            <input type="text" id="editorDuration" class="form-input" value="ساعة واحدة" placeholder="مثال: ساعة واحدة، ساعتان..." oninput="syncEditorPaper()">
+                        </div>
+
+                        <!-- نوع التقييم الدراسي -->
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-filter"></i> نوع التقييم الدراسي</label>
+                            <select id="editorExamType" class="form-select" onchange="toggleExamTypeUI(); syncEditorPaper();">
+                                <option value="فرض">فرض</option>
+                                <option value="اختبار" selected>اختبار</option>
+                            </select>
+                        </div>
+
+                        <!-- اختيار المستوى الدراسي -->
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-graduation-cap"></i> المستوى الدراسي</label>
+                            <select id="editorLevel" class="form-select" onchange="syncEditorPaper();">
+                                <option value="السنة الأولى متوسط">السنة الأولى متوسط</option>
+                                <option value="السنة الثانية متوسط">السنة الثانية متوسط</option>
+                                <option value="السنة الثالثة متوسط">السنة الثالثة متوسط</option>
+                                <option value="السنة الرابعة متوسط">السنة الرابعة متوسط</option>
+                            </select>
+                        </div>
+
+                        <!-- الثلاثي الدراسي -->
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-calendar-check"></i> الثلاثي الدراسي</label>
+                            <select id="editorTerm" class="form-select" onchange="syncEditorPaper();">
+                                <option value="الثلاثي الأول">الثلاثي الأول</option>
+                                <option value="الثلاثي الثاني" selected>الثلاثي الثاني</option>
+                                <option value="الثلاثي الثالث">الثلاثي الثالث</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-align-right"></i> نص الموضوع / السند</label>
+                        <div class="editor-toolbar">
+                            <button type="button" class="toolbar-btn" onclick="formatUnderline()" title="تسطير النص"><i class="fa-solid fa-underline"></i> تسطير</button>
+                        </div>
+                        <div id="editorTextBody" class="editable-text-box" contenteditable="true" oninput="syncEditorPaper()" placeholder="اكتب أو الصق النص هنا..."></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-book-bookmark"></i> المرجع / المصدر</label>
+                        <input type="text" id="editorSourceInput" class="form-input" placeholder="مثال: كتاب الأدب العربي، ط 2، ص 45..." oninput="syncEditorPaper()">
+                    </div>
+
+                    <div class="form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                            <label style="margin:0;"><i class="fa-solid fa-spell-check"></i> شرح المفردات</label>
+                            <button type="button" class="toolbar-btn" id="toggleVocabTitleBtn" onclick="toggleVocabTitle()" title="إظهار أو إخفاء عنوان شرح المفردات في الورقة">
+                                <i class="fa-solid fa-eye-slash"></i> إخفاء العنوان في الطباعة
+                            </button>
+                        </div>
+                        <textarea id="editorVocabulary" class="form-textarea" placeholder="مثال: البَسالة: الشجاعة والجرأة..." oninput="syncEditorPaper()"></textarea>
+                    </div>
+
+                    <div style="text-align: center; font-size: 18px; font-weight: 800; color: var(--accent-gold-light); margin: 12px 0 4px 0; border-bottom: 1px dashed var(--border-gold); padding-bottom: 6px;">
+                        <i class="fa-solid fa-clipboard-list"></i> الأسئلة
+                    </div>
+
+                    <div class="section-badge"><i class="fa-solid fa-list-check"></i> أولاً: الوضعية الأولى (8 ن)</div>
+                    <div id="q1Container" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                    <button type="button" class="btn-add-q" onclick="addQuestionField('q1Container', 'الوضعية الأولى')">
+                        <i class="fa-solid fa-plus"></i> إضافة سؤال للوضعية الأولى
+                    </button>
+                    <!-- أداة إضافة جدول مخصص للوضعية الأولى مع تحديد الموضع -->
+                    <div class="table-builder-box">
+                        <label style="font-size: 13px; color: var(--accent-gold-light); font-weight: 700;"><i class="fa-solid fa-table"></i> إدراج جدول مخصص في الوضعية الأولى وتحديد موضعه</label>
+                        <div class="table-builder-controls">
+                            <span style="font-size: 12px;">الأعمدة:</span>
+                            <input type="number" id="q1TableCols" class="form-input" value="3" min="1" max="6" style="width: 70px; padding: 6px;" onchange="updateTableGrid('q1')">
+                            <span style="font-size: 12px;">الصفوف:</span>
+                            <input type="number" id="q1TableRows" class="form-input" value="3" min="1" max="10" style="width: 70px; padding: 6px;" onchange="updateTableGrid('q1')">
+                            <button type="button" class="toolbar-btn" onclick="generateTableBuilder('q1')"><i class="fa-solid fa-rotate"></i> إنشاء الهيكل</button>
+                            <button type="button" class="btn-remove-q" style="width: 32px; height: 32px;" title="حذف الجدول" onclick="clearTableData('q1')"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                        <div class="form-group" style="margin-top: 4px;">
+                            <label style="font-size: 12px;">موضع الجدول في الوضعية الأولى:</label>
+                            <div id="q1TablePlacementOptions" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
+                        </div>
+                        <div id="q1TableGridContainer" class="table-grid-inputs"></div>
+                    </div>
+
+                    <div class="section-badge"><i class="fa-solid fa-list-check"></i> ثانياً: الوضعية الثانية (12 ن)</div>
+                    <div id="q2Container" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                    <button type="button" class="btn-add-q" onclick="addQuestionField('q2Container', 'الوضعية الثانية')">
+                        <i class="fa-solid fa-plus"></i> إضافة سؤال للوضعية الثانية
+                    </button>
+                    <!-- أداة إضافة جدول مخصص للوضعية الثانية مع تحديد الموضع -->
+                    <div class="table-builder-box">
+                        <label style="font-size: 13px; color: var(--accent-gold-light); font-weight: 700;"><i class="fa-solid fa-table"></i> إدراج جدول مخصص في الوضعية الثانية وتحديد موضعه</label>
+                        <div class="table-builder-controls">
+                            <span style="font-size: 12px;">الأعمدة:</span>
+                            <input type="number" id="q2TableCols" class="form-input" value="3" min="1" max="6" style="width: 70px; padding: 6px;" onchange="updateTableGrid('q2')">
+                            <span style="font-size: 12px;">الصفوف:</span>
+                            <input type="number" id="q2TableRows" class="form-input" value="3" min="1" max="10" style="width: 70px; padding: 6px;" onchange="updateTableGrid('q2')">
+                            <button type="button" class="toolbar-btn" onclick="generateTableBuilder('q2')"><i class="fa-solid fa-rotate"></i> إنشاء الهيكل</button>
+                            <button type="button" class="btn-remove-q" style="width: 32px; height: 32px;" title="حذف الجدول" onclick="clearTableData('q2')"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                        <div class="form-group" style="margin-top: 4px;">
+                            <label style="font-size: 12px;">موضع الجدول في الوضعية الثانية:</label>
+                            <div id="q2TablePlacementOptions" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
+                        </div>
+                        <div id="q2TableGridContainer" class="table-grid-inputs"></div>
+                    </div>
+
+                    <div id="integrationGroup" style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px;">
+                        <div class="section-badge"><i class="fa-solid fa-graduation-cap"></i> ثالثاً: الوضعية الإدماجية (8 ن)</div>
+                        <div class="form-group">
+                            <label>السياق:</label>
+                            <textarea id="editorContext" class="form-textarea" placeholder="أدخل السياق هنا..." oninput="syncEditorPaper()"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>السند (مع إمكانية إضافة صورة):</label>
+                            <textarea id="editorSupport" class="form-textarea" placeholder="أدخل السند النصي هنا..." oninput="syncEditorPaper()"></textarea>
+                            <input type="file" id="editorSupportImg" accept="image/*" class="form-input" style="margin-top: 6px;" onchange="handleImageUpload(event)">
+                        </div>
+                        <div class="form-group">
+                            <label>التعليمات:</label>
+                            <textarea id="editorInstruction" class="form-textarea" placeholder="أدخل التعليمات المطلوب إنجازها..." oninput="syncEditorPaper()"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- الجهة اليسرى: المعاينة الحية لصفحات الطباعة -->
+                <div class="editor-preview-side">
+                    <div class="printable-wrapper" id="printableWrapper" style="display: flex; flex-direction: column; gap: 20px; align-items: center; width: 100%;">
+                        <!-- صفحة الاختبار (مدمجة) -->
+                        <div class="printable-page" id="pageOne">
+                            <div class="exam-border"></div>
+                            <div class="writing-area">
+                                <div class="official-header" id="paperHeaderCountry">الجمهورية الجزائرية الديمقراطية الشعبية<br>وزارة التربية الوطنية</div>
+                                <div class="official-sub-header">
+                                    <div>
+                                        <div id="paperHeaderSchool">متوسطة طاهر لقواس</div>
+                                        <div id="paperHeaderSeason">السنة الدراسية: 2025 / 2026</div>
+                                    </div>
+                                    <div style="text-align: left;">
+                                        <div id="paperHeaderLevel">المستوى: السنة الأولى متوسط</div>
+                                        <div id="paperHeaderDuration">المدة: ساعة واحدة</div>
+                                    </div>
+                                </div>
+                                <div class="official-exam-title" id="paperHeaderExamTitle" style="font-family: 'Traditional Arabic', serif; color: #000000;">اختبار الفصل الثاني في مادة اللّغة العربيّة</div>
+                                <div class="official-divider"></div>
+
+                                <div id="paperTextTitle" class="paper-text-title" style="display: none;">النّص:</div>
+                                <div id="paperTextDisplay" class="paper-text-body" style="display: none;"></div>
+                                <div id="paperSourceDisplay" class="paper-source-display" style="display: none;"></div>
+
+                                <div id="paperVocabContainer" class="paper-vocab-box" style="display: none;">
+                                    <div id="paperVocabTitle" class="paper-vocab-title" style="display: none;">شرح المفردات:</div>
+                                    <div id="paperVocabDisplay"></div>
+                                </div>
+
+                                <div id="paperPart1" style="display: none;">
+                                    <div class="paper-section-title" id="p1Title">الوضعية الأولى (08 نقاط):</div>
+                                    <div class="paper-questions-list" id="paperQ1ContainerContent"></div>
+                                </div>
+
+                                <div id="paperPart2" style="display: none;">
+                                    <div class="paper-section-title" id="p2Title">الوضعية الثانية (12 نقطة):</div>
+                                    <div class="paper-questions-list" id="paperQ2ContainerContent"></div>
+                                </div>
+
+                                <div id="paperPart3" style="display: none;">
+                                    <div class="paper-section-title" id="p3Title">الوضعية الإدماجية (08 نقاط):</div>
+                                    <div style="display: flex; flex-direction: column; gap: 8px; font-family: 'Arial', sans-serif; font-size: 11pt;">
+                                        <div id="paperContextDisp"></div>
+                                        <div id="paperSupportDisp"></div>
+                                        <img id="paperImgDisp" class="img-preview-box" style="display: none;" src="" alt="سند مصور">
+                                        <div id="paperInstructionDisp"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeInteractiveEditor()">إلغاء</button>
+            <button class="btn-save" onclick="saveCurrentTopic()"><i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات</button>
+            <button class="btn-save" onclick="window.print()"><i class="fa-solid fa-print"></i> تصدير PDF / طباعة</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let uploadedImageBase64 = "";
+    let showVocabHeading = false;
+    let currentEditingTopicId = null;
+
+    function openTopicsModal() { renderTopicsList(); document.getElementById('topicsModal').classList.add('active'); }
+    function closeTopicsModal() { document.getElementById('topicsModal').classList.remove('active'); }
+
+    function openHeaderModal() { updateHeaderPreview(); document.getElementById('headerModal').classList.add('active'); }
+    function closeHeaderModal() { document.getElementById('headerModal').classList.remove('active'); }
+
+    function openGuideModal() { document.getElementById('guideModal').classList.add('active'); }
+    function closeGuideModal() { document.getElementById('guideModal').classList.remove('active'); }
+
+    function openNewEditor() {
+        currentEditingTopicId = null;
+        document.getElementById('editorModalTitle').innerHTML = `<i class="fa-solid fa-pen-nib"></i> المحرر التفاعلي لبناء الفروض والاختبارات`;
+        
+        document.getElementById('editorDuration').value = "ساعة واحدة";
+        document.getElementById('editorExamType').value = "اختبار";
+        document.getElementById('editorLevel').value = "السنة الأولى متوسط";
+        document.getElementById('editorTerm').value = "الثلاثي الثاني";
+        document.getElementById('editorTextBody').innerHTML = "";
+        document.getElementById('editorSourceInput').value = "";
+        document.getElementById('editorVocabulary').value = "";
+        document.getElementById('editorContext').value = "";
+        document.getElementById('editorSupport').value = "";
+        document.getElementById('editorInstruction').value = "";
+        uploadedImageBase64 = "";
+        document.getElementById('editorSupportImg').value = "";
+        showVocabHeading = false;
+        
+        const vocabBtn = document.getElementById('toggleVocabTitleBtn');
+        vocabBtn.innerHTML = `<i class="fa-solid fa-eye-slash"></i> إخفاء العنوان في الطباعة`;
+        vocabBtn.style.background = "rgba(245, 158, 11, 0.1)";
+        vocabBtn.style.borderColor = "var(--border-gold)";
+        vocabBtn.style.color = "var(--accent-gold-light)";
+
+        document.getElementById('q1Container').innerHTML = "";
+        document.getElementById('q2Container').innerHTML = "";
+
+        for (let i = 0; i < 4; i++) addQuestionField('q1Container', 'الوضعية الأولى');
+        for (let i = 0; i < 6; i++) addQuestionField('q2Container', 'الوضعية الثانية');
+
+        // إعداد الجداول الافتراضية فارغة
+        document.getElementById('q1TableCols').value = 3;
+        document.getElementById('q1TableRows').value = 3;
+        generateTableBuilder('q1', [], 0);
+
+        document.getElementById('q2TableCols').value = 3;
+        document.getElementById('q2TableRows').value = 3;
+        generateTableBuilder('q2', [], 0);
+
+        toggleExamTypeUI();
+        syncEditorPaper();
+        document.getElementById('editorModal').classList.add('active');
+    }
+
+    function openEditorForEditing(topicId) {
+        let topicsDatabase = JSON.parse(localStorage.getItem('tl_academy_topics')) || [];
+        const topic = topicsDatabase.find(t => t.id === topicId);
+        if (!topic) return;
+
+        currentEditingTopicId = topic.id;
+        document.getElementById('editorModalTitle').innerHTML = `<i class="fa-solid fa-pen-to-square"></i> تعديل الموضوع: ${topic.title}`;
+
+        document.getElementById('editorDuration').value = topic.duration || "ساعة واحدة";
+        document.getElementById('editorExamType').value = topic.type || "اختبار";
+        document.getElementById('editorLevel').value = topic.level || "السنة الأولى متوسط";
+        document.getElementById('editorTerm').value = topic.term || "الثلاثي الثاني";
+        document.getElementById('editorTextBody').innerHTML = topic.textBody || "";
+        document.getElementById('editorSourceInput').value = topic.sourceText || "";
+        document.getElementById('editorVocabulary').value = topic.vocabulary || "";
+        
+        showVocabHeading = !!topic.showVocabTitle;
+        const vocabBtn = document.getElementById('toggleVocabTitleBtn');
+        if (showVocabHeading) {
+            vocabBtn.innerHTML = `<i class="fa-solid fa-eye"></i> إظهار العنوان في الطباعة`;
+            vocabBtn.style.background = "rgba(239, 68, 68, 0.15)";
+            vocabBtn.style.borderColor = "#ef4444";
+            vocabBtn.style.color = "#f87171";
+        } else {
+            vocabBtn.innerHTML = `<i class="fa-solid fa-eye-slash"></i> إخفاء العنوان في الطباعة`;
+            vocabBtn.style.background = "rgba(245, 158, 11, 0.1)";
+            vocabBtn.style.borderColor = "var(--border-gold)";
+            vocabBtn.style.color = "var(--accent-gold-light)";
+        }
+
+        // تعبئة الوضعية الأولى
+        const q1Cont = document.getElementById('q1Container');
+        q1Cont.innerHTML = "";
+        if (topic.q1 && topic.q1.length > 0) {
+            topic.q1.forEach(qText => {
+                const row = document.createElement('div');
+                row.className = 'dynamic-q-row';
+                row.innerHTML = `
+                    <div class="q-input-group">
+                        <input type="text" class="form-input q-input" style="width:100%" value="${qText}" oninput="syncEditorPaper()">
+                        <button type="button" class="btn-remove-q" title="حذف السؤال" onclick="removeQuestionField(this)"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                `;
+                q1Cont.appendChild(row);
+            });
+        } else {
+            for (let i = 0; i < 4; i++) addQuestionField('q1Container', 'الوضعية الأولى');
+        }
+
+        // جدول الوضعية الأولى
+        if (topic.q1Table) {
+            document.getElementById('q1TableCols').value = topic.q1Table.cols || 3;
+            document.getElementById('q1TableRows').value = topic.q1Table.rows || 3;
+            generateTableBuilder('q1', topic.q1Table.data || [], topic.q1Table.afterIndex !== undefined ? topic.q1Table.afterIndex : 0);
+        } else {
+            document.getElementById('q1TableCols').value = 3;
+            document.getElementById('q1TableRows').value = 3;
+            generateTableBuilder('q1', [], 0);
+        }
+
+        // تعبئة الوضعية الثانية
+        const q2Cont = document.getElementById('q2Container');
+        q2Cont.innerHTML = "";
+        if (topic.q2 && topic.q2.length > 0) {
+            topic.q2.forEach(qText => {
+                const row = document.createElement('div');
+                row.className = 'dynamic-q-row';
+                row.innerHTML = `
+                    <div class="q-input-group">
+                        <input type="text" class="form-input q-input" style="width:100%" value="${qText}" oninput="syncEditorPaper()">
+                        <button type="button" class="btn-remove-q" title="حذف السؤال" onclick="removeQuestionField(this)"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                `;
+                q2Cont.appendChild(row);
+            });
+        } else {
+            for (let i = 0; i < 6; i++) addQuestionField('q2Container', 'الوضعية الثانية');
+        }
+
+        // جدول الوضعية الثانية
+        if (topic.q2Table) {
+            document.getElementById('q2TableCols').value = topic.q2Table.cols || 3;
+            document.getElementById('q2TableRows').value = topic.q2Table.rows || 3;
+            generateTableBuilder('q2', topic.q2Table.data || [], topic.q2Table.afterIndex !== undefined ? topic.q2Table.afterIndex : 0);
+        } else {
+            document.getElementById('q2TableCols').value = 3;
+            document.getElementById('q2TableRows').value = 3;
+            generateTableBuilder('q2', [], 0);
+        }
+
+        document.getElementById('editorContext').value = topic.context || "";
+        document.getElementById('editorSupport').value = topic.support || "";
+        document.getElementById('editorInstruction').value = topic.instruction || "";
+        
+        uploadedImageBase64 = topic.image || "";
+        document.getElementById('editorSupportImg').value = "";
+
+        toggleExamTypeUI();
+        syncEditorPaper();
+        
+        closeTopicsModal();
+        document.getElementById('editorModal').classList.add('active');
+    }
+
+    function closeInteractiveEditor() { document.getElementById('editorModal').classList.remove('active'); }
+
+    function formatUnderline() {
+        document.execCommand('underline', false, null);
+        syncEditorPaper();
+    }
+
+    function toggleVocabTitle() {
+        showVocabHeading = !showVocabHeading;
+        const btn = document.getElementById('toggleVocabTitleBtn');
+        if (showVocabHeading) {
+            btn.innerHTML = `<i class="fa-solid fa-eye"></i> إظهار العنوان في الطباعة`;
+            btn.style.background = "rgba(239, 68, 68, 0.15)";
+            btn.style.borderColor = "#ef4444";
+            btn.style.color = "#f87171";
+        } else {
+            btn.innerHTML = `<i class="fa-solid fa-eye-slash"></i> إخفاء العنوان في الطباعة`;
+            btn.style.background = "rgba(245, 158, 11, 0.1)";
+            btn.style.borderColor = "var(--border-gold)";
+            btn.style.color = "var(--accent-gold-light)";
+        }
+        syncEditorPaper();
+    }
+
+    function addQuestionField(containerId, sectionName) {
+        const container = document.getElementById(containerId);
+        const qIndex = container.children.length + 1;
+
+        const row = document.createElement('div');
+        row.className = 'dynamic-q-row';
+        row.innerHTML = `
+            <div class="q-input-group">
+                <input type="text" class="form-input q-input" style="width:100%" placeholder="السؤال ${qIndex}..." oninput="syncEditorPaper()">
+                <button type="button" class="btn-remove-q" title="حذف السؤال" onclick="removeQuestionField(this)"><i class="fa-solid fa-trash-can"></i></button>
+            </div>
+        `;
+        container.appendChild(row);
+        
+        const prefix = (containerId === 'q1Container') ? 'q1' : 'q2';
+        updateTablePlacementOptions(prefix);
+        syncEditorPaper();
+    }
+
+    function removeQuestionField(btn) {
+        const group = btn.closest('.dynamic-q-row');
+        const container = group.parentElement;
+        const prefix = (container.id === 'q1Container') ? 'q1' : 'q2';
+        group.remove();
+        
+        Array.from(container.children).forEach((child, index) => {
+            const input = child.querySelector('.q-input');
+            if (input) input.placeholder = `السؤال ${index + 1}...`;
+        });
+        
+        updateTablePlacementOptions(prefix);
+        syncEditorPaper();
+    }
+
+    function updateTablePlacementOptions(prefix) {
+        const containerId = `${prefix}Container`;
+        const optionsContainer = document.getElementById(`${prefix}TablePlacementOptions`);
+        const qInputs = document.querySelectorAll(`#${containerId} .q-input`);
+        
+        const currentActiveBtn = optionsContainer.querySelector('.q-position-btn.active');
+        let currentSelectedIndex = currentActiveBtn ? parseInt(currentActiveBtn.dataset.index) : 0;
+
+        optionsContainer.innerHTML = "";
+        
+        const btnTop = document.createElement('button');
+        btnTop.type = 'button';
+        btnTop.className = `q-position-btn ${currentSelectedIndex === 0 ? 'active' : ''}`;
+        btnTop.dataset.index = 0;
+        btnTop.innerHTML = `<i class="fa-solid fa-arrow-up"></i> في بداية الأسئلة`;
+        btnTop.onclick = () => {
+            optionsContainer.querySelectorAll('.q-position-btn').forEach(b => b.classList.remove('active'));
+            btnTop.classList.add('active');
+            syncEditorPaper();
+        };
+        optionsContainer.appendChild(btnTop);
+
+        qInputs.forEach((inp, idx) => {
+            const qNum = idx + 1;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `q-position-btn ${currentSelectedIndex === qNum ? 'active' : ''}`;
+            btn.dataset.index = qNum;
+            btn.innerHTML = `<i class="fa-solid fa-arrow-down"></i> تحت السؤال ${qNum}`;
+            btn.onclick = () => {
+                optionsContainer.querySelectorAll('.q-position-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                syncEditorPaper();
+            };
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function generateTableBuilder(prefix, existingData = [], savedIndex = 0) {
+        const cols = parseInt(document.getElementById(`${prefix}TableCols`).value) || 3;
+        const rows = parseInt(document.getElementById(`${prefix}TableRows`).value) || 3;
+        const container = document.getElementById(`${prefix}TableGridContainer`);
+        
+        container.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+        container.innerHTML = "";
+
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'table-cell-input';
+                input.dataset.row = r;
+                input.dataset.col = c;
+                input.placeholder = (r === 0) ? `رأس ${c+1}` : `خلية ${r},${c+1}`;
+                
+                if (existingData && existingData[r] && existingData[r][c] !== undefined) {
+                    input.value = existingData[r][c];
+                }
+                
+                input.oninput = () => syncEditorPaper();
+                container.appendChild(input);
+            }
+        }
+
+        updateTablePlacementOptions(prefix);
+        
+        if (savedIndex !== undefined) {
+            const optionsContainer = document.getElementById(`${prefix}TablePlacementOptions`);
+            const targetBtn = optionsContainer.querySelector(`[data-index="${savedIndex}"]`);
+            if (targetBtn) {
+                optionsContainer.querySelectorAll('.q-position-btn').forEach(b => b.classList.remove('active'));
+                targetBtn.classList.add('active');
+            }
+        }
+
+        syncEditorPaper();
+    }
+
+    function updateTableGrid(prefix) {
+        const container = document.getElementById(`${prefix}TableGridContainer`);
+        const optionsContainer = document.getElementById(`${prefix}TablePlacementOptions`);
+        const currentActiveBtn = optionsContainer.querySelector('.q-position-btn.active');
+        const savedIndex = currentActiveBtn ? parseInt(currentActiveBtn.dataset.index) : 0;
+
+        const oldInputs = container.querySelectorAll('.table-cell-input');
+        let oldData = [];
+        oldInputs.forEach(inp => {
+            const r = parseInt(inp.dataset.row);
+            const c = parseInt(inp.dataset.col);
+            if (!oldData[r]) oldData[r] = [];
+            oldData[r][c] = inp.value;
+        });
+        generateTableBuilder(prefix, oldData, savedIndex);
+    }
+
+    function clearTableData(prefix) {
+        document.getElementById(`${prefix}TableCols`).value = 3;
+        document.getElementById(`${prefix}TableRows`).value = 3;
+        generateTableBuilder(prefix, [], 0);
+    }
+
+    function getTableDataFromUI(prefix) {
+        const cols = parseInt(document.getElementById(`${prefix}TableCols`).value) || 0;
+        const rows = parseInt(document.getElementById(`${prefix}TableRows`).value) || 0;
+        const container = document.getElementById(`${prefix}TableGridContainer`);
+        const optionsContainer = document.getElementById(`${prefix}TablePlacementOptions`);
+        const inputs = container.querySelectorAll('.table-cell-input');
+        
+        if (inputs.length === 0 || cols <= 0 || rows <= 0) return null;
+
+        let data = [];
+        let hasContent = false;
+        inputs.forEach(inp => {
+            const r = parseInt(inp.dataset.row);
+            const c = parseInt(inp.dataset.col);
+            if (!data[r]) data[r] = [];
+            data[r][c] = inp.value;
+            if (inp.value.trim() !== "") hasContent = true;
+        });
+
+        if (!hasContent) return null;
+
+        const activeBtn = optionsContainer.querySelector('.q-position-btn.active');
+        const afterIndex = activeBtn ? parseInt(activeBtn.dataset.index) : 0;
+
+        return { cols, rows, data, afterIndex };
+    }
+
+    function toggleExamTypeUI() {
+        const type = document.getElementById('editorExamType').value;
+        const group = document.getElementById('integrationGroup');
+        group.style.display = (type === 'اختبار') ? 'flex' : 'none';
+        syncEditorPaper();
+    }
+
+    function handleImageUpload(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                uploadedImageBase64 = evt.target.result;
+                syncEditorPaper();
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function saveCurrentTopic() {
+        const examType = document.getElementById('editorExamType').value;
+        const termVal = document.getElementById('editorTerm').value;
+        const levelVal = document.getElementById('editorLevel').value;
+        const subjectVal = document.getElementById('inputSubject').value || 'اللّغة العربيّة';
+        
+        const topicTitle = `${subjectVal} - ${examType} (${levelVal} - ${termVal})`;
+        
+        const topicData = {
+            id: currentEditingTopicId ? currentEditingTopicId : Date.now(),
+            title: topicTitle,
+            type: examType,
+            level: levelVal,
+            term: termVal,
+            subject: subjectVal,
+            country: document.getElementById('inputCountry').value,
+            directorate: document.getElementById('inputDirectorate').value,
+            school: document.getElementById('inputSchool').value,
+            season: document.getElementById('inputSeason').value,
+            duration: document.getElementById('editorDuration').value,
+            textBody: document.getElementById('editorTextBody').innerHTML,
+            sourceText: document.getElementById('editorSourceInput').value,
+            vocabulary: document.getElementById('editorVocabulary').value,
+            showVocabTitle: showVocabHeading,
+            q1: Array.from(document.querySelectorAll('#q1Container .q-input')).map(i => i.value),
+            q1Table: getTableDataFromUI('q1'),
+            q2: Array.from(document.querySelectorAll('#q2Container .q-input')).map(i => i.value),
+            q2Table: getTableDataFromUI('q2'),
+            examType: examType,
+            context: document.getElementById('editorContext').value,
+            support: document.getElementById('editorSupport').value,
+            instruction: document.getElementById('editorInstruction').value,
+            image: uploadedImageBase64
+        };
+
+        let topicsDatabase = JSON.parse(localStorage.getItem('tl_academy_topics')) || [];
+        
+        if (currentEditingTopicId) {
+            const index = topicsDatabase.findIndex(t => t.id === currentEditingTopicId);
+            if (index !== -1) {
+                topicsDatabase[index] = topicData;
+            } else {
+                topicsDatabase.unshift(topicData);
+            }
+        } else {
+            topicsDatabase.unshift(topicData);
+        }
+
+        localStorage.setItem('tl_academy_topics', JSON.stringify(topicsDatabase));
+        
+        alert('تم حفظ التعديلات بنجاح في خانة (مواضيعي)!');
+    }
+
+    function deleteTopic(id) {
+        let topicsDatabase = JSON.parse(localStorage.getItem('tl_academy_topics')) || [];
+        topicsDatabase = topicsDatabase.filter(t => t.id !== id);
+        localStorage.setItem('tl_academy_topics', JSON.stringify(topicsDatabase));
+        renderTopicsList();
+    }
+
+    function syncEditorPaper() {
+        const country = document.getElementById('inputCountry').value || 'الجمهورية الجزائرية الديمقراطية الشعبية<br>وزارة التربية الوطنية';
+        const school = document.getElementById('inputSchool').value || 'متوسطة طاهر لقواس';
+        const season = document.getElementById('inputSeason').value || '2025 / 2026';
+        const level = document.getElementById('editorLevel').value || 'السنة الأولى متوسط';
+        const duration = document.getElementById('editorDuration').value || 'ساعة واحدة';
+        const subject = document.getElementById('inputSubject').value || 'اللّغة العربيّة';
+        const examType = document.getElementById('editorExamType').value || 'اختبار';
+        const term = document.getElementById('editorTerm').value || 'الثلاثي الثاني';
+
+        document.getElementById('paperHeaderCountry').innerHTML = country;
+        document.getElementById('paperHeaderSchool').innerText = school;
+        document.getElementById('paperHeaderSeason').innerText = 'السنة الدراسية: ' + season;
+        document.getElementById('paperHeaderLevel').innerText = 'المستوى: ' + level;
+        document.getElementById('paperHeaderDuration').innerText = 'المدة: ' + duration;
+        
+        const examTitleStr = `${examType} ${term} في مادة ${subject}`;
+        document.getElementById('paperHeaderExamTitle').innerText = examTitleStr;
+
+        const textHtml = document.getElementById('editorTextBody').innerHTML.trim();
+        const paperTextDisp = document.getElementById('paperTextDisplay');
+        const paperTextTitle = document.getElementById('paperTextTitle');
+        if (textHtml !== "" && textHtml !== "<br>") {
+            paperTextDisp.innerHTML = textHtml;
+            paperTextDisp.style.display = 'block';
+            paperTextTitle.style.display = 'inline-block';
+        } else {
+            paperTextDisp.style.display = 'none';
+            paperTextTitle.style.display = 'none';
+        }
+
+        const sourceVal = document.getElementById('editorSourceInput').value.trim();
+        const paperSourceDisp = document.getElementById('paperSourceDisplay');
+        if (sourceVal) {
+            paperSourceDisp.innerText = sourceVal;
+            paperSourceDisp.style.display = 'block';
+        } else {
+            paperSourceDisp.style.display = 'none';
+        }
+
+        const vocabVal = document.getElementById('editorVocabulary').value.trim();
+        const paperVocabContainer = document.getElementById('paperVocabContainer');
+        const paperVocabTitle = document.getElementById('paperVocabTitle');
+        const paperVocabDisplay = document.getElementById('paperVocabDisplay');
+
+        if (vocabVal) {
+            paperVocabContainer.style.display = 'block';
+            paperVocabTitle.style.display = showVocabHeading ? 'block' : 'none';
+            paperVocabDisplay.innerText = vocabVal;
+        } else {
+            paperVocabContainer.style.display = 'none';
+        }
+
+        function createTableHTML(tableData) {
+            if (!tableData) return '';
+            let tableHtml = `<table class="paper-custom-table">`;
+            tableData.data.forEach((rowArr, rIdx) => {
+                tableHtml += `<tr>`;
+                const tag = (rIdx === 0) ? 'th' : 'td';
+                for (let cIdx = 0; cIdx < tableData.cols; cIdx++) {
+                    const cellVal = (rowArr && rowArr[cIdx] !== undefined) ? rowArr[cIdx] : '';
+                    tableHtml += `<${tag}>${cellVal}</${tag}>`;
+                }
+                tableHtml += `</tr>`;
+            });
+            tableHtml += `</table>`;
+            return tableHtml;
+        }
+
+        const q1Inputs = document.querySelectorAll('#q1Container .q-input');
+        const q1List = Array.from(q1Inputs).map(inp => inp.value.trim()).filter(q => q !== "");
+        const p1Box = document.getElementById('paperPart1');
+        const paperQ1ContainerContent = document.getElementById('paperQ1ContainerContent');
+        const q1TableData = getTableDataFromUI('q1');
+
+        if (q1List.length > 0 || q1TableData) {
+            let contentHtml = '';
+            const afterIdx = q1TableData ? (q1TableData.afterIndex !== undefined ? q1TableData.afterIndex : 0) : -1;
+
+            if (q1TableData && afterIdx === 0) {
+                contentHtml += createTableHTML(q1TableData);
+            }
+
+            q1List.forEach((q, idx) => {
+                const qNum = idx + 1;
+                contentHtml += `
+                    <div class="paper-question-item">
+                        <div class="paper-question-row">
+                            <span class="question-text">${qNum}- ${q}</span>
+                            <span class="question-score">(02 ن)</span>
+                        </div>
+                    </div>
+                `;
+                if (q1TableData && afterIdx === qNum) {
+                    contentHtml += createTableHTML(q1TableData);
+                }
+            });
+
+            paperQ1ContainerContent.innerHTML = contentHtml;
+            p1Box.style.display = 'block';
+        } else {
+            p1Box.style.display = 'none';
+        }
+
+        const q2Inputs = document.querySelectorAll('#q2Container .q-input');
+        const q2List = Array.from(q2Inputs).map(inp => inp.value.trim()).filter(q => q !== "");
+        const p2Box = document.getElementById('paperPart2');
+        const paperQ2ContainerContent = document.getElementById('paperQ2ContainerContent');
+        const q2TableData = getTableDataFromUI('q2');
+
+        if (q2List.length > 0 || q2TableData) {
+            let contentHtml = '';
+            const afterIdx = q2TableData ? (q2TableData.afterIndex !== undefined ? q2TableData.afterIndex : 0) : -1;
+
+            if (q2TableData && afterIdx === 0) {
+                contentHtml += createTableHTML(q2TableData);
+            }
+
+            q2List.forEach((q, idx) => {
+                const qNum = idx + 1;
+                contentHtml += `
+                    <div class="paper-question-item">
+                        <div class="paper-question-row">
+                            <span class="question-text">${qNum}- ${q}</span>
+                            <span class="question-score">(02 ن)</span>
+                        </div>
+                    </div>
+                `;
+                if (q2TableData && afterIdx === qNum) {
+                    contentHtml += createTableHTML(q2TableData);
+                }
+            });
+
+            paperQ2ContainerContent.innerHTML = contentHtml;
+            p2Box.style.display = 'block';
+        } else {
+            p2Box.style.display = 'none';
+        }
+
+        const p3Box = document.getElementById('paperPart3');
+        if (examType === 'اختبار') {
+            const ctx = document.getElementById('editorContext').value.trim();
+            const supp = document.getElementById('editorSupport').value.trim();
+            const inst = document.getElementById('editorInstruction').value.trim();
+
+            document.getElementById('paperContextDisp').innerHTML = ctx ? `<strong>السياق:</strong> ${ctx}` : '';
+            document.getElementById('paperSupportDisp').innerHTML = supp ? `<strong>السند:</strong> ${supp}` : '';
+            document.getElementById('paperInstructionDisp').innerHTML = inst ? `<strong>التعليمة:</strong> ${inst}` : '';
+
+            const imgElement = document.getElementById('paperImgDisp');
+            if (uploadedImageBase64) {
+                imgElement.src = uploadedImageBase64;
+                imgElement.style.display = 'block';
+            } else {
+                imgElement.style.display = 'none';
+            }
+
+            const hasIntegration = (ctx || supp || inst || uploadedImageBase64);
+            p3Box.style.display = hasIntegration ? 'block' : 'none';
+        } else {
+            p3Box.style.display = 'none';
+        }
+    }
+
+    function updateHeaderPreview() {
+        document.getElementById('prevCountry').innerHTML = document.getElementById('inputCountry').value || '—';
+        document.getElementById('prevSchool').innerText = document.getElementById('inputSchool').value || '—';
+        document.getElementById('prevSeason').innerText = 'السنة الدراسية: ' + (document.getElementById('inputSeason').value || '—');
+        document.getElementById('prevLevel').innerText = 'المستوى: ' + (document.getElementById('editorLevel').value || 'السنة الأولى متوسط');
+        document.getElementById('prevDuration').innerText = 'المدة: ' + (document.getElementById('editorDuration').value || 'ساعة واحدة');
+        document.getElementById('prevExamTitle').innerText = 'اختبار الفصل الثاني في مادة ' + (document.getElementById('inputSubject').value || 'اللّغة العربيّة');
+    }
+
+    function saveHeaderSettings() {
+        const headerData = {
+            country: document.getElementById('inputCountry').value,
+            directorate: document.getElementById('inputDirectorate').value,
+            school: document.getElementById('inputSchool').value,
+            subject: document.getElementById('inputSubject').value,
+            season: document.getElementById('inputSeason').value
+        };
+        localStorage.setItem('tl_academy_header', JSON.stringify(headerData));
+        closeHeaderModal();
+    }
+
+    function renderTopicsList() {
+        const container = document.getElementById('topicsListContainer');
+        const topicsDatabase = JSON.parse(localStorage.getItem('tl_academy_topics')) || [];
+        if (topicsDatabase.length === 0) {
+            container.innerHTML = `
+                <div class="empty-archive">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <p>لا توجد أي مواضيع محفوظة حالياً في أرشيفك.</p>
+                </div>
+            `;
+            return;
+        }
+        container.innerHTML = topicsDatabase.map(t => `
+            <div class="topic-row-card">
+                <div class="topic-info-main">
+                    <h4>${t.title}</h4>
+                    <div class="topic-meta-tags">
+                        <span><i class="fa-solid fa-tag"></i> ${t.type}</span>
+                        <span><i class="fa-solid fa-users-line"></i> ${t.level}</span>
+                    </div>
+                </div>
+                <div class="topic-actions-group">
+                    <button class="btn-edit-topic" onclick="openEditorForEditing(${t.id})"><i class="fa-solid fa-pen-to-square"></i> تعديل</button>
+                    <button class="btn-delete-topic" title="حذف الموضوع" onclick="deleteTopic(${t.id})"><i class="fa-solid fa-trash-can"></i></button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedHeader = JSON.parse(localStorage.getItem('tl_academy_header'));
+        if (savedHeader) {
+            if (savedHeader.country) document.getElementById('inputCountry').value = savedHeader.country;
+            if (savedHeader.directorate) document.getElementById('inputDirectorate').value = savedHeader.directorate;
+            if (savedHeader.school) document.getElementById('inputSchool').value, savedHeader.school;
+            if (savedHeader.subject) document.getElementById('inputSubject').value = savedHeader.subject;
+            if (savedHeader.season) document.getElementById('inputSeason').value = savedHeader.season;
+        }
+    });
+</script>
+
+</body>
+</html>
